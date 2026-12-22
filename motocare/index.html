@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoCare - Kasir & Prediksi Servis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="brand">
+                <h1>MotoCare</h1>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span>Kasir &amp; Prediksi Servis Bengkel</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card card-kasir">
+            <div class="card-header">
+                <h2>Input Servis &amp; Kasir</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="namaPelanggan">Nama Pelanggan</label>
+                <input type="text" id="namaPelanggan" placeholder="Contoh: Budi Santoso" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group flex-1">
+                    <label for="platNomor">Plat Nomor Motor</label>
+                    <input type="text" id="platNomor" placeholder="KT 5432 AB" required>
+                </div>
+                <div class="form-group flex-1">
+                    <label for="odometerKm">Odometer (KM) Saat Ini</label>
+                    <input type="number" id="odometerKm" placeholder="Contoh: 22500" required>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <h3 class="section-subtitle">Pilih Sparepart / Jasa Servis</h3>
+            <div class="form-row form-row-item">
+                <div class="form-group flex-2">
+                    <label for="selectProduk">Item Barang / Jasa</label>
+                    <select id="selectProduk">
+                        <option value="">-- Memuat data... --</option>
+                    </select>
+                </div>
+                <div class="form-group field-qty">
+                    <label for="inputQty">Jumlah</label>
+                    <input type="number" id="inputQty" value="1" min="1">
+                </div>
+            </div>
+            <button type="button" id="btnTambahItem" class="btn btn-secondary btn-add-item">+ Tambah ke Nota</button>
+
+            <div class="table-wrap">
+                <table class="tabel-data tabel-keranjang">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th class="col-num">Qty</th>
+                            <th class="col-num">Subtotal</th>
+                            <th class="col-action">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelKeranjang">
+                        <tr><td colspan="4" class="text-center">Belum ada item dipilih</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ringkasan-bayar">
+                <p class="ringkasan-total"><span>Total Bayar</span><strong id="textTotalBayar">Rp 0</strong></p>
+                <p class="info-prediksi"><span>Estimasi Servis Berikutnya</span><span id="textPrediksiKm">-</span></p>
+            </div>
+
+            <button type="button" id="btnSimpanTransaksi" class="btn btn-primary">Simpan Transaksi</button>
+        </section>
+
+        <section class="card card-riwayat">
+            <div class="card-header">
+                <h2>Riwayat Servis &amp; Transaksi</h2>
+            </div>
+            <div class="form-group search-group">
+                <input type="text" id="inputCari" placeholder="Cari no faktur, plat nomor, atau nama pelanggan...">
+            </div>
+
+            <div class="table-wrap">
+                <table class="tabel-data tabel-riwayat">
+                    <thead>
+                        <tr>
+                            <th>Faktur / Plat</th>
+                            <th>Pelanggan</th>
+                            <th class="col-num">KM</th>
+                            <th>Prediksi Servis</th>
+                            <th class="col-num">Total</th>
+                            <th class="col-action">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRiwayat">
+                        <tr><td colspan="6" class="text-center">Memuat riwayat...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalDetail" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detail Nota &amp; Prediksi Servis</h3>
+            </div>
+            <div id="isiDetailModal"></div>
+            <div class="modal-footer">
+                <button type="button" id="btnTutupModal" class="btn btn-secondary">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
